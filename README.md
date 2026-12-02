@@ -2,7 +2,7 @@
 
 This project was developed as an **undergraduate thesis** at the University of Rijeka, Faculty of Engineering.
 
-The project presents a smart home system that uses speech recognition to control selected home functions. A Convolutional Neural Network (CNN) is implemented on the PYNQ-Z2 FPGA platform to recognize predefined voice commands.
+The project presents a smart home simulation that uses speech recognition to control selected home functions. A Convolutional Neural Network (CNN) is implemented on the PYNQ-Z2 FPGA platform to recognize predefined voice commands. The recognized commands are used to simulate smart home actions, such as turning lights on and off.
 
 ## Overview
 
@@ -32,16 +32,16 @@ Before running certain scripts, download the **Google Speech Commands Dataset v2
 - MFCC feature extraction
 - CNN-based command classification
 - FPGA-based neural network inference
-- Smart home function control
+- Smart home simulation with LED-based light control
 
 ## Supported Commands
 
 | Command | Function |
 |---|---|
-| `ON` | Turn on the lights |
-| `OFF` | Turn off the lights |
-| `YES` | Control the air conditioner |
-| `NO` | Control the air conditioner |
+| `ON` | Turn on the LEDs |
+| `OFF` | Turn off the LEDs |
+| `YES` | Simulate air conditioner control |
+| `NO` | Simulate air conditioner control |
 | `STOP` | Stop the system |
 | `SILENCE` | Silence detection |
 | `UNKNOWN` | Unknown command detection |
