@@ -10,15 +10,20 @@ The system uses a Keyword Spotting (KWS) approach to recognize spoken commands. 
 
 The model classifies the input into one of seven classes. Based on the recognized command, the system performs the corresponding smart home action.
 
-## Getting Started
+## Project Structure
+
+The project is organized into several directories, each containing files for a specific part of the system:
+
+- `PYNQ` – Contains the files needed to run the system on the PYNQ-Z2 board, as well as scripts for system evaluation.
+- `else` – Contains additional scripts used during development and testing.
+- `evaluations` – Contains files used to evaluate the trained CNN model.
+- `training` – Contains the scripts and files used to develop and train the CNN model.
+
+For more information about the files and how to use them, see the README file in each directory.
 
 ### Dataset Setup
 
-Before running certain scripts, download the **Google Speech Commands Dataset v2.0.0**, extract it, and place the dataset in the `data` directory.
-
-### Running the Project
-
-Instructions for running the scripts and the complete system will be provided here.
+Before running certain scripts, download the **Google Speech Commands Dataset v2.0.0**, extract it, and place it in the `data` directory.
 
 ## Features
 
