@@ -18,6 +18,7 @@ The project is organized into several directories, each containing files for a s
 - `else` – Contains additional scripts used during development and testing.
 - `evaluations` – Contains files used to evaluate the trained CNN model.
 - `training` – Contains the scripts and files used to develop and train the CNN model.
+- `final_hls` – Contains the High-Level Synthesis (HLS) project used to generate the hardware implementation of the CNN model.
 
 For more information about the files and how to use them, see the README file in each directory.
 
