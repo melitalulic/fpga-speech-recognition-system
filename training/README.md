@@ -35,11 +35,9 @@ The model has **5,359 parameters**, of which 5,299 are trainable and 60 are non-
 | Loss function | Sparse Categorical Crossentropy |
 | Train / validation / test split | 80% / 10% / 10% |
 
-### Training Procedure
+### Training
 
 The model is trained for **15 epochs**, with each epoch representing one pass through the training dataset. Audio samples are processed in batches of 32.
-
-A custom `SpeechCommandsDataGenerator`, based on `tf.keras.utils.Sequence`, is used to retrieve, organize, and preprocess the audio samples. Its `__getitem__` method loads the audio data and performs the required preprocessing when a batch is requested.
 
 Each batch consists of:
 - **24 audio samples** retrieved from the training dataset.
