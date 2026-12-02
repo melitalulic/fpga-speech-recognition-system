@@ -32,6 +32,43 @@ For detailed setup instructions, see the [PYNQ-Z2 Setup Guide](https://pynq.read
 | `eval_precision.ipynb` | Notebook used to evaluate system precision. |
 | `static_eval_prec.ipynb` | Notebook for precision evaluation using the dataset. |
 
+## Audio Processing and MFCC Extraction
+
+The system records audio through the PYNQ-Z2 audio codec using a microphone. The input audio is sampled at 48 kHz and resampled to 16 kHz before feature extraction.
+
+MFCC features are extracted using the following steps:
+
+1. Audio signal preprocessing and normalization.
+2. Short-Time Fourier Transform (STFT) to obtain the frequency spectrum.
+3. Mel filter bank application to convert the spectrum into Mel frequency bands.
+4. Logarithmic scaling of the Mel spectrogram.
+5. Discrete Cosine Transform (DCT) to obtain MFCC features.
+
+The system uses 40 Mel filter banks and extracts 40 MFCC coefficients over 101 frames. The resulting feature matrix has a shape of **40 × 101**.
+
+## Model Configuration
+
+| Parameter | Value |
+|---|---|
+| Target commands | `yes`, `no`, `on`, `off`, `stop` |
+| Output classes | 7 |
+| MFCC coefficients | 40 |
+| Mel filter banks | 40 |
+| Number of frames | 101 |
+| Input shape | 40 × 101 |
+| Audio input sample rate | 48 kHz |
+| Model sample rate | 16 kHz |
+| FFT size | 400 |
+| Hop length | 160 samples |
+| Audio window | 1 second |
+| Processing step | 0.1 seconds |
+
+The seven output classes are `silence`, `unknown`, `yes`, `no`, `on`, `off` and `stop`.
+
+## System Evaluation
+
+The evaluation notebooks use audio files stored in the `test_audio` directory. The evaluation scripts process the audio files, compare predicted labels with their actual labels and calculate classification metrics. The evaluation results include classification metrics, confusion matrices and latency measurements.
+
 ## Test Dataset
 
 The `static_eval_prec.ipynb` notebook uses a test dataset stored in the `test_audio` directory.
